@@ -21,9 +21,12 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.rtneg.foxappmemo.R
+import com.rtneg.foxappmemo.data.entity.AppStatus
 import com.rtneg.foxappmemo.data.entity.AppWithTags
 
 /** Launch the installed app identified by [packageName] via the system launcher intent. */
@@ -33,7 +36,11 @@ private fun launchApp(context: Context, packageName: String) {
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(intent)
     } else {
-        Toast.makeText(context, "无法打开：该应用未安装或不支持启动", Toast.LENGTH_SHORT).show()
+        Toast.makeText(
+            context,
+            context.getString(R.string.cannot_launch_not_installed),
+            Toast.LENGTH_SHORT,
+        ).show()
     }
 }
 
@@ -45,6 +52,8 @@ fun AppListItem(
     modifier: Modifier = Modifier,
 ) {
     val context = LocalContext.current
+    val app = appWithTags.app
+    val inactive = AppStatus.isInactive(app.status)
     Card(
         modifier = modifier
             .fillMaxWidth(),
@@ -58,14 +67,28 @@ fun AppListItem(
             verticalAlignment = Alignment.Top,
         ) {
             // Tap the icon to launch the app; tap the text area to edit the memo.
+            // Inactive (uninstalled / to-uninstall) entries are dimmed and tapping
+            // the icon explains the state instead of firing a failing launch.
             Box(
                 modifier = Modifier
                     .size(40.dp)
-                    .clickable { launchApp(context, appWithTags.app.packageName) },
+                    .alpha(if (inactive) 0.4f else 1f)
+                    .clickable {
+                        if (inactive) {
+                            val msg = if (AppStatus.fromLabel(app.status) == AppStatus.UNINSTALLED) {
+                                R.string.tap_uninstalled_hint
+                            } else {
+                                R.string.tap_to_uninstall_hint
+                            }
+                            Toast.makeText(context, context.getString(msg), Toast.LENGTH_SHORT).show()
+                        } else {
+                            launchApp(context, app.packageName)
+                        }
+                    },
                 contentAlignment = Alignment.Center,
             ) {
                 AppIcon(
-                    packageName = appWithTags.app.packageName,
+                    packageName = app.packageName,
                     size = 40.dp,
                 )
             }
@@ -83,18 +106,18 @@ fun AppListItem(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
-                        text = appWithTags.app.appName,
+                        text = app.appName,
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
-                    RatingLabel(rating = appWithTags.app.rating)
-                    StatusBadge(status = appWithTags.app.status)
+                    RatingLabel(rating = app.rating)
+                    StatusBadge(status = app.status)
                 }
 
                 // Memo shown directly on the card, up to 3 lines.
-                val memo = appWithTags.app.memo
+                val memo = app.memo
                 if (!memo.isNullOrBlank()) {
                     Text(
                         text = memo,

@@ -13,6 +13,9 @@
     <string name="status_avoid">避開</string>
     <string name="status_blacklist">不適用</string>
     <string name="status_reconsider">再考慮</string>
+    <string name="status_wishlist">想裝</string>
+    <string name="status_to_uninstall">準備卸載</string>
+    <string name="status_uninstalled">已卸載</string>
     <string name="rating_not_for_me">不適合我</string>
     <string name="rating_normal">普通</string>
     <string name="rating_like">喜歡</string>
@@ -86,4 +89,8 @@
     <string name="onboarding_desc_5">新安裝的應用程式會自動以「試用中」加入。解除安裝應用程式時，會透過通知詢問感想 — 點一下就能留下評價。\n\n這會用到通知權限。你可以隨時在「關於」中關閉整個功能。</string>
     <string name="how_to_use">使用方法</string>
     <string name="how_to_use_summary">重新查看入門說明</string>
+
+    <string name="cannot_launch_not_installed">無法開啟：應用程式未安裝或無法啟動</string>
+    <string name="tap_uninstalled_hint">此軟體已卸載，僅保留記錄</string>
+    <string name="tap_to_uninstall_hint">已標記準備卸載，點文字可編輯</string>
 </resources>

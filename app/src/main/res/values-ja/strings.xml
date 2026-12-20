@@ -13,6 +13,9 @@
     <string name="status_avoid">回避</string>
     <string name="status_blacklist">対象外</string>
     <string name="status_reconsider">再検討</string>
+    <string name="status_wishlist">入れたい</string>
+    <string name="status_to_uninstall">削除予定</string>
+    <string name="status_uninstalled">削除済み</string>
     <string name="rating_not_for_me">自分向きじゃない</string>
     <string name="rating_normal">ふつう</string>
     <string name="rating_like">好き</string>
@@ -86,4 +89,8 @@
     <string name="onboarding_desc_5">新しくインストールしたアプリは「試用中」として自動で追加されます。アンインストールしたときは通知で感想を聞くので、タップ1回で評価を残せます。\n\nそのために通知の許可を使います。この機能はAbout画面でいつでもオフにできます。</string>
     <string name="how_to_use">使い方</string>
     <string name="how_to_use_summary">はじめの説明をもう一度見る</string>
+
+    <string name="cannot_launch_not_installed">開けません：未インストールまたは起動不可</string>
+    <string name="tap_uninstalled_hint">削除済みの記録です</string>
+    <string name="tap_to_uninstall_hint">削除予定です。文字をタップで編集</string>
 </resources>

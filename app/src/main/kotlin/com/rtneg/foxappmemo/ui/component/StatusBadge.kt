@@ -17,7 +17,10 @@ import com.rtneg.foxappmemo.ui.theme.StatusColorBlacklist
 import com.rtneg.foxappmemo.ui.theme.StatusColorMain
 import com.rtneg.foxappmemo.ui.theme.StatusColorOngoing
 import com.rtneg.foxappmemo.ui.theme.StatusColorReconsider
+import com.rtneg.foxappmemo.ui.theme.StatusColorToUninstall
 import com.rtneg.foxappmemo.ui.theme.StatusColorTrying
+import com.rtneg.foxappmemo.ui.theme.StatusColorUninstalled
+import com.rtneg.foxappmemo.ui.theme.StatusColorWishlist
 
 @Composable
 fun StatusBadge(status: String, modifier: Modifier = Modifier) {
@@ -29,20 +32,22 @@ fun StatusBadge(status: String, modifier: Modifier = Modifier) {
         shape = RoundedCornerShape(4.dp),
     ) {
         Text(
-            text = stringResource(appStatus.labelResId).uppercase(),
+            text = stringResource(appStatus.labelResId),
             modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
             color = color,
             fontSize = 10.sp,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp,
         )
     }
 }
 
 private fun statusColor(status: AppStatus): Color = when (status) {
+    AppStatus.WISHLIST -> StatusColorWishlist
     AppStatus.TRYING -> StatusColorTrying
     AppStatus.ONGOING -> StatusColorOngoing
     AppStatus.MAIN -> StatusColorMain
+    AppStatus.TO_UNINSTALL -> StatusColorToUninstall
+    AppStatus.UNINSTALLED -> StatusColorUninstalled
     AppStatus.AVOID -> StatusColorAvoid
     AppStatus.BLACKLIST -> StatusColorBlacklist
     AppStatus.RECONSIDER -> StatusColorReconsider
