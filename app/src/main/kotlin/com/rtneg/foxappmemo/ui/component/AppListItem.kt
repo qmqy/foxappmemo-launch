@@ -26,10 +26,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.rtneg.foxappmemo.data.entity.AppWithTags
 
-/**
- * Launch the installed app identified by [packageName] using the system launcher intent.
- * Shows a short toast when the package is not installed or has no launchable activity.
- */
+/** Launch the installed app identified by [packageName] via the system launcher intent. */
 private fun launchApp(context: Context, packageName: String) {
     val intent = context.packageManager.getLaunchIntentForPackage(packageName)
     if (intent != null) {
@@ -56,20 +53,20 @@ fun AppListItem(
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(12.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.Top,
         ) {
             // Tap the icon to launch the app; tap the text area to edit the memo.
             Box(
                 modifier = Modifier
-                    .size(48.dp)
+                    .size(40.dp)
                     .clickable { launchApp(context, appWithTags.app.packageName) },
                 contentAlignment = Alignment.Center,
             ) {
                 AppIcon(
                     packageName = appWithTags.app.packageName,
-                    size = 48.dp,
+                    size = 40.dp,
                 )
             }
 
@@ -77,11 +74,12 @@ fun AppListItem(
                 modifier = Modifier
                     .weight(1f)
                     .clickable(onClick = onClick),
-                verticalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
+                // App name + star rating on the same row. Package name is intentionally hidden.
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Text(
@@ -89,25 +87,28 @@ fun AppListItem(
                         style = MaterialTheme.typography.titleMedium,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f, fill = false),
                     )
-                    StatusBadge(
-                        status = appWithTags.app.status,
-                        modifier = Modifier.padding(start = 8.dp),
+                    RatingLabel(rating = appWithTags.app.rating)
+                    StatusBadge(status = appWithTags.app.status)
+                }
+
+                // Memo shown directly on the card, up to 3 lines.
+                val memo = appWithTags.app.memo
+                if (!memo.isNullOrBlank()) {
+                    Text(
+                        text = memo,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 3,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Text(
-                    text = appWithTags.app.packageName,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis,
-                )
-                RatingLabel(rating = appWithTags.app.rating)
+
                 if (appWithTags.tags.isNotEmpty()) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(4.dp),
-                        verticalArrangement = Arrangement.spacedBy(4.dp),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         appWithTags.tags.forEach { tag ->
                             AssistChip(

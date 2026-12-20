@@ -7,12 +7,20 @@ import com.rtneg.foxappmemo.R
 import kotlinx.serialization.Serializable
 
 enum class AppRating(val value: Int, @StringRes val labelResId: Int) {
+    // Legacy 3-tier ratings kept for the uninstall notification quick actions.
+    // Values 1/2/3 remain valid and map to 0.5/1.0/1.5 stars in the new scheme.
     NOT_FOR_ME(1, R.string.rating_not_for_me),
     NORMAL(2, R.string.rating_normal),
     LIKE(3, R.string.rating_like);
 
     companion object {
         fun fromValue(value: Int?): AppRating? = entries.firstOrNull { it.value == value }
+        /** Convert a stored half-star-unit rating (2..10) to a display string like "3.5". */
+        fun starsText(value: Int?): String? {
+            if (value == null) return null
+            val stars = value / 2.0
+            return if (stars % 1.0 == 0.0) stars.toInt().toString() else stars.toString()
+        }
     }
 }
 

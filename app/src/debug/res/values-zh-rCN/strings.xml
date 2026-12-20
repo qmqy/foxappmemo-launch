@@ -2,5 +2,5 @@
 <resources>
     <!-- Dev build label, so it is distinguishable from the release build
          on the home screen. Overrides app_name in every locale. -->
-    <string name="app_name">FoxAppMemo-dev</string>
+    <string name="app_name">软件记录</string>
 </resources>
