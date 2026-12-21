@@ -60,7 +60,9 @@ class MainViewModel @Inject constructor(
             val app = appWithTags.app
             val matchesQuery = filter.query.isBlank() ||
                 app.appName.contains(filter.query, ignoreCase = true) ||
-                app.packageName.contains(filter.query, ignoreCase = true)
+                app.packageName.contains(filter.query, ignoreCase = true) ||
+                app.memo?.contains(filter.query, ignoreCase = true) == true ||
+                appWithTags.tags.any { it.name.contains(filter.query, ignoreCase = true) }
             val matchesStatus = filter.selectedStatuses.isEmpty() ||
                 filter.selectedStatuses.any { it.label == app.status }
             val matchesTags = filter.selectedTagIds.isEmpty() ||

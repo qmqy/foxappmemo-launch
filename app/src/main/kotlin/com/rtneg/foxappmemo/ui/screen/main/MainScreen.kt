@@ -79,7 +79,8 @@ fun MainScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
 
-    var filterExpanded by remember { mutableStateOf(true) }
+    // Filter panel starts collapsed; tap the header row to expand it.
+    var filterExpanded by remember { mutableStateOf(false) }
     var pendingDeletePackage by remember { mutableStateOf<String?>(null) }
 
     // Holds the JSON string captured at the moment the SAF file picker is opened.

@@ -13,10 +13,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.AssistChip
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -25,6 +26,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.rtneg.foxappmemo.R
 import com.rtneg.foxappmemo.data.entity.AppStatus
 import com.rtneg.foxappmemo.data.entity.AppWithTags
@@ -134,15 +136,21 @@ fun AppListItem(
                         verticalArrangement = Arrangement.spacedBy(2.dp),
                     ) {
                         appWithTags.tags.forEach { tag ->
-                            AssistChip(
-                                onClick = {},
-                                label = {
-                                    Text(
-                                        text = tag.name,
-                                        style = MaterialTheme.typography.labelSmall,
-                                    )
-                                },
-                            )
+                            // Compact tag chips: plain tinted labels, much smaller
+                            // than AssistChip so they don't dominate the card.
+                            Surface(
+                                shape = RoundedCornerShape(4.dp),
+                                color = MaterialTheme.colorScheme.surfaceVariant,
+                            ) {
+                                Text(
+                                    text = tag.name,
+                                    style = MaterialTheme.typography.labelSmall.copy(fontSize = 9.sp),
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+                                )
+                            }
                         }
                     }
                 }
