@@ -11,8 +11,6 @@
     <string name="status_ongoing">使用中</string>
     <string name="status_main">主力</string>
     <string name="status_blacklist">不適用</string>
-    <string name="status_reconsider">再考慮</string>
-    <string name="status_wishlist">想裝</string>
     <string name="status_to_uninstall">準備卸載</string>
     <string name="status_uninstalled">已卸載</string>
     <string name="rating_not_for_me">不適合我</string>

@@ -11,8 +11,6 @@
     <string name="status_ongoing">ongoing</string>
     <string name="status_main">main</string>
     <string name="status_blacklist">blacklist</string>
-    <string name="status_reconsider">reconsider</string>
-    <string name="status_wishlist">Wishlist</string>
     <string name="status_to_uninstall">To uninstall</string>
     <string name="status_uninstalled">Uninstalled</string>
     <string name="rating_not_for_me">Not for me</string>

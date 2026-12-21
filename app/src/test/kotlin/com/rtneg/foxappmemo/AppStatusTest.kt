@@ -10,7 +10,7 @@ class AppStatusTest {
 
     @Test
     fun `fromLabel returns correct status for each label`() {
-        val statuses = listOf("trying", "main", "blacklist", "reconsider")
+        val statuses = listOf("trying", "main", "blacklist")
         statuses.forEach { label ->
             val status = com.rtneg.foxappmemo.data.entity.AppStatus.fromLabel(label)
             assertEquals(label, status.label)
@@ -18,9 +18,13 @@ class AppStatusTest {
     }
 
     @Test
-    fun `legacy avoid label maps to blacklist`() {
+    fun `legacy labels map to trying`() {
         val status = com.rtneg.foxappmemo.data.entity.AppStatus.fromLabel("avoid")
-        assertEquals(com.rtneg.foxappmemo.data.entity.AppStatus.BLACKLIST, status)
+        assertEquals(com.rtneg.foxappmemo.data.entity.AppStatus.TRYING, status)
+        val wishlist = com.rtneg.foxappmemo.data.entity.AppStatus.fromLabel("wishlist")
+        assertEquals(com.rtneg.foxappmemo.data.entity.AppStatus.TRYING, wishlist)
+        val reconsider = com.rtneg.foxappmemo.data.entity.AppStatus.fromLabel("reconsider")
+        assertEquals(com.rtneg.foxappmemo.data.entity.AppStatus.TRYING, reconsider)
     }
 
     @Test

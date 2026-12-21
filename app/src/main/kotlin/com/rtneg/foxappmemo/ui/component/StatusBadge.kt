@@ -15,11 +15,9 @@ import com.rtneg.foxappmemo.data.entity.AppStatus
 import com.rtneg.foxappmemo.ui.theme.StatusColorBlacklist
 import com.rtneg.foxappmemo.ui.theme.StatusColorMain
 import com.rtneg.foxappmemo.ui.theme.StatusColorOngoing
-import com.rtneg.foxappmemo.ui.theme.StatusColorReconsider
 import com.rtneg.foxappmemo.ui.theme.StatusColorToUninstall
 import com.rtneg.foxappmemo.ui.theme.StatusColorTrying
 import com.rtneg.foxappmemo.ui.theme.StatusColorUninstalled
-import com.rtneg.foxappmemo.ui.theme.StatusColorWishlist
 
 @Composable
 fun StatusBadge(status: String, modifier: Modifier = Modifier) {
@@ -41,12 +39,10 @@ fun StatusBadge(status: String, modifier: Modifier = Modifier) {
 }
 
 private fun statusColor(status: AppStatus): Color = when (status) {
-    AppStatus.WISHLIST -> StatusColorWishlist
     AppStatus.TRYING -> StatusColorTrying
     AppStatus.ONGOING -> StatusColorOngoing
     AppStatus.MAIN -> StatusColorMain
     AppStatus.TO_UNINSTALL -> StatusColorToUninstall
     AppStatus.UNINSTALLED -> StatusColorUninstalled
-    AppStatus.RECONSIDER -> StatusColorReconsider
     AppStatus.BLACKLIST -> StatusColorBlacklist
 }

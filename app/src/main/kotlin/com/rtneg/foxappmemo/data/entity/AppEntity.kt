@@ -25,20 +25,18 @@ enum class AppRating(val value: Int, @StringRes val labelResId: Int) {
 }
 
 enum class AppStatus(val label: String, @StringRes val labelResId: Int) {
-    WISHLIST("wishlist", R.string.status_wishlist),
     TRYING("trying", R.string.status_trying),
     ONGOING("ongoing", R.string.status_ongoing),
     MAIN("main", R.string.status_main),
     TO_UNINSTALL("to_uninstall", R.string.status_to_uninstall),
     UNINSTALLED("uninstalled", R.string.status_uninstalled),
-    RECONSIDER("reconsider", R.string.status_reconsider),
     BLACKLIST("blacklist", R.string.status_blacklist);
 
     companion object {
         fun fromLabel(label: String): AppStatus =
             when (label) {
-                // "avoid" was removed; fold legacy records into BLACKLIST.
-                "avoid" -> BLACKLIST
+                // Removed statuses; fold legacy records into TRYING.
+                "avoid", "wishlist", "reconsider" -> TRYING
                 else -> entries.firstOrNull { it.label == label } ?: TRYING
             }
 

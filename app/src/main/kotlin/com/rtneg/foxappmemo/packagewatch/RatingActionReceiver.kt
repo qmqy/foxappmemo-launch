@@ -39,7 +39,7 @@ class RatingActionReceiver : BroadcastReceiver() {
                 val existing = appRepository.getApp(packageName)
                 if (existing == null) {
                     val status = PackageEventLogic.statusForUninstallRating(rating, null)
-                        ?: AppStatus.RECONSIDER
+                        ?: AppStatus.TRYING
                     appRepository.insertAppIfAbsent(
                         AppEntity(
                             packageName = packageName,

@@ -11,8 +11,6 @@
     <string name="status_ongoing">継続中</string>
     <string name="status_main">メイン</string>
     <string name="status_blacklist">対象外</string>
-    <string name="status_reconsider">再検討</string>
-    <string name="status_wishlist">入れたい</string>
     <string name="status_to_uninstall">削除予定</string>
     <string name="status_uninstalled">削除済み</string>
     <string name="rating_not_for_me">自分向きじゃない</string>
