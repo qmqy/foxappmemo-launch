@@ -2,6 +2,7 @@ package com.rtneg.foxappmemo.ui.screen.main
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.rtneg.foxappmemo.R
 import com.rtneg.foxappmemo.data.entity.AppStatus
 import com.rtneg.foxappmemo.data.entity.AppWithTags
 import com.rtneg.foxappmemo.data.entity.TagEntity
@@ -20,11 +21,18 @@ import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
 import javax.inject.Inject
 
+/** List sorting options. Star ratings are stored as half-star units (1..10). */
+enum class SortOption(val labelResId: Int) {
+    DEFAULT(R.string.sort_default),
+    RATING_ASC(R.string.sort_rating_asc),
+    RATING_DESC(R.string.sort_rating_desc),
+}
+
 data class FilterState(
     val query: String = "",
     val selectedStatuses: Set<AppStatus> = emptySet(),
     val selectedTagIds: Set<Long> = emptySet(),
-    val selectedRatings: Set<Int> = emptySet(),
+    val sort: SortOption = SortOption.DEFAULT,
 )
 
 data class MainUiState(
@@ -57,12 +65,16 @@ class MainViewModel @Inject constructor(
                 filter.selectedStatuses.any { it.label == app.status }
             val matchesTags = filter.selectedTagIds.isEmpty() ||
                 appWithTags.tags.any { it.id in filter.selectedTagIds }
-            val matchesRating = filter.selectedRatings.isEmpty() ||
-                app.rating in filter.selectedRatings
-            matchesQuery && matchesStatus && matchesTags && matchesRating
+            matchesQuery && matchesStatus && matchesTags
+        }
+        // Unrated apps always go to the end, in both directions.
+        val sorted = when (filter.sort) {
+            SortOption.RATING_ASC -> filtered.sortedBy { it.app.rating ?: Int.MAX_VALUE }
+            SortOption.RATING_DESC -> filtered.sortedByDescending { it.app.rating ?: Int.MIN_VALUE }
+            SortOption.DEFAULT -> filtered
         }
         MainUiState(
-            apps = filtered,
+            apps = sorted,
             allTags = tags,
             filter = filter,
             exportJson = exportJson,
@@ -91,11 +103,8 @@ class MainViewModel @Inject constructor(
         )
     }
 
-    fun toggleRating(rating: Int) {
-        val current = _filter.value.selectedRatings
-        _filter.value = _filter.value.copy(
-            selectedRatings = if (rating in current) current - rating else current + rating,
-        )
+    fun setSort(sort: SortOption) {
+        _filter.value = _filter.value.copy(sort = sort)
     }
 
     fun clearFilters() {

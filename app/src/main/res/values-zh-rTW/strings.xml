@@ -52,7 +52,10 @@
     <string name="clear_filters">清除篩選</string>
     <string name="filter_status">狀態</string>
     <string name="filter_tags">標籤</string>
-    <string name="filter_rating">評價</string>
+    <string name="sort">排序</string>
+    <string name="sort_default">預設</string>
+    <string name="sort_rating_asc">星級從低到高</string>
+    <string name="sort_rating_desc">星級從高到低</string>
     <string name="onboarding_title_1">歡迎使用 软件记录！</string>
     <string name="onboarding_desc_1">一款記錄已安裝應用程式的感想與評價的應用程式。\n記錄你喜歡的應用程式和感興趣的應用程式。</string>
     <string name="onboarding_title_2">新增應用程式</string>

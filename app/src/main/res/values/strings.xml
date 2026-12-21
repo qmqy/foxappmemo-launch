@@ -52,7 +52,10 @@
     <string name="clear_filters">Clear Filters</string>
     <string name="filter_status">Status</string>
     <string name="filter_tags">Tags</string>
-    <string name="filter_rating">Rating</string>
+    <string name="sort">Sort</string>
+    <string name="sort_default">Default</string>
+    <string name="sort_rating_asc">Rating low to high</string>
+    <string name="sort_rating_desc">Rating high to low</string>
     <string name="onboarding_title_1">Welcome to 软件记录!</string>
     <string name="onboarding_desc_1">An app for recording your impressions and ratings of installed apps.\nRecord your favorites and apps of interest.</string>
     <string name="onboarding_title_2">Add an App</string>

@@ -59,7 +59,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.rtneg.foxappmemo.R
-import com.rtneg.foxappmemo.data.entity.AppRating
 import com.rtneg.foxappmemo.data.entity.AppStatus
 import com.rtneg.foxappmemo.data.entity.AppWithTags
 import com.rtneg.foxappmemo.ui.component.AppListItem
@@ -224,7 +223,7 @@ fun MainScreen(
                             uiState = uiState,
                             onToggleStatus = viewModel::toggleStatus,
                             onToggleTag = viewModel::toggleTag,
-                            onToggleRating = viewModel::toggleRating,
+                            onSelectSort = viewModel::setSort,
                             onClearFilters = viewModel::clearFilters,
                         )
                     }
@@ -238,8 +237,7 @@ fun MainScreen(
                         Text(
                             text = if (uiState.filter.query.isNotEmpty() ||
                                 uiState.filter.selectedStatuses.isNotEmpty() ||
-                                uiState.filter.selectedTagIds.isNotEmpty() ||
-                                uiState.filter.selectedRatings.isNotEmpty()
+                                uiState.filter.selectedTagIds.isNotEmpty()
                             ) {
                                 stringResource(R.string.no_apps_match_filters)
                             } else {
@@ -327,7 +325,7 @@ private fun FilterPanel(
     uiState: MainUiState,
     onToggleStatus: (AppStatus) -> Unit,
     onToggleTag: (Long) -> Unit,
-    onToggleRating: (Int) -> Unit,
+    onSelectSort: (SortOption) -> Unit,
     onClearFilters: () -> Unit,
 ) {
     Column(
@@ -360,15 +358,13 @@ private fun FilterPanel(
             }
         }
 
-        Text(stringResource(R.string.filter_rating), style = MaterialTheme.typography.titleSmall)
+        Text(stringResource(R.string.sort), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            // Ratings are stored as half-star units (1 = 0.5★ ... 10 = 5★),
-            // which also covers the legacy 3-tier values 1/2/3.
-            (1..10).forEach { stars ->
+            SortOption.entries.forEach { option ->
                 FilterChip(
-                    selected = stars in uiState.filter.selectedRatings,
-                    onClick = { onToggleRating(stars) },
-                    label = { Text("${AppRating.starsText(stars)}★") },
+                    selected = uiState.filter.sort == option,
+                    onClick = { onSelectSort(option) },
+                    label = { Text(stringResource(option.labelResId)) },
                 )
             }
         }

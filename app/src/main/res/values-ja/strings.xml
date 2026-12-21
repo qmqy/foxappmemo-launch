@@ -52,7 +52,10 @@
     <string name="clear_filters">フィルターをクリア</string>
     <string name="filter_status">ステータス</string>
     <string name="filter_tags">タグ</string>
-    <string name="filter_rating">評価</string>
+    <string name="sort">並べ替え</string>
+    <string name="sort_default">デフォルト</string>
+    <string name="sort_rating_asc">評価の低い順</string>
+    <string name="sort_rating_desc">評価の高い順</string>
     <string name="onboarding_title_1">软件记录へようこそ！</string>
     <string name="onboarding_desc_1">インストールしたアプリの感想や評価をメモしておけるアプリです。\nお気に入りや気になるアプリを記録しましょう。</string>
     <string name="onboarding_title_2">アプリを追加する</string>
