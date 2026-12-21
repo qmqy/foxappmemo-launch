@@ -112,9 +112,9 @@ class PackageEventLogicTest {
     // ── statusForUninstallRating ──────────────────────────────────────────
 
     @Test
-    fun `rating a fresh record maps not-for-me to avoid and others to reconsider`() {
+    fun `rating a fresh record maps not-for-me to blacklist and others to reconsider`() {
         assertEquals(
-            AppStatus.AVOID,
+            AppStatus.BLACKLIST,
             PackageEventLogic.statusForUninstallRating(AppRating.NOT_FOR_ME, null),
         )
         assertEquals(
@@ -128,9 +128,9 @@ class PackageEventLogicTest {
     }
 
     @Test
-    fun `not-for-me moves an untouched trying record to avoid`() {
+    fun `not-for-me moves an untouched trying record to blacklist`() {
         assertEquals(
-            AppStatus.AVOID,
+            AppStatus.BLACKLIST,
             PackageEventLogic.statusForUninstallRating(AppRating.NOT_FOR_ME, AppStatus.TRYING),
         )
     }
@@ -144,7 +144,7 @@ class PackageEventLogicTest {
             PackageEventLogic.statusForUninstallRating(AppRating.NOT_FOR_ME, AppStatus.MAIN),
         )
         assertNull(
-            PackageEventLogic.statusForUninstallRating(AppRating.NOT_FOR_ME, AppStatus.AVOID),
+            PackageEventLogic.statusForUninstallRating(AppRating.NOT_FOR_ME, AppStatus.BLACKLIST),
         )
     }
 }

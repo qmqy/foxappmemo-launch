@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FoxAppMemo</string>
+    <string name="app_name">软件记录</string>
     <string name="add_app">アプリを追加</string>
     <string name="edit_app">アプリを編集</string>
     <string name="search_apps">アプリを検索…</string>
@@ -10,7 +10,6 @@
     <string name="status_trying">試用中</string>
     <string name="status_ongoing">継続中</string>
     <string name="status_main">メイン</string>
-    <string name="status_avoid">回避</string>
     <string name="status_blacklist">対象外</string>
     <string name="status_reconsider">再検討</string>
     <string name="status_wishlist">入れたい</string>
@@ -54,7 +53,7 @@
     <string name="filter_status">ステータス</string>
     <string name="filter_tags">タグ</string>
     <string name="filter_rating">評価</string>
-    <string name="onboarding_title_1">FoxAppMemoへようこそ！</string>
+    <string name="onboarding_title_1">软件记录へようこそ！</string>
     <string name="onboarding_desc_1">インストールしたアプリの感想や評価をメモしておけるアプリです。\nお気に入りや気になるアプリを記録しましょう。</string>
     <string name="onboarding_title_2">アプリを追加する</string>
     <string name="onboarding_desc_2">右下の＋ボタンからアプリを手動で登録できます。\n上部の📱ボタンを押すと端末にインストール済みのアプリ一覧が表示され、タップするだけで追加できます。</string>
@@ -63,7 +62,7 @@
     <string name="onboarding_title_4">絞り込み・検索</string>
     <string name="onboarding_desc_4">検索バーでアプリ名を素早く検索。\nフィルターボタンでステータス・評価・タグを組み合わせて絞り込むことができます。</string>
     <string name="about">このアプリについて</string>
-    <string name="about_description">FoxAppMemo — インストール済みアプリの感想や評価を記録するアプリです。</string>
+    <string name="about_description">软件记录 — インストール済みアプリの感想や評価を記録するアプリです。</string>
     <string name="sponsor">開発者を支援する</string>
     <string name="open_browser_failed">ブラウザを開けませんでした</string>
     <string name="onboarding_skip">スキップ</string>
@@ -93,4 +92,7 @@
     <string name="cannot_launch_not_installed">開けません：未インストールまたは起動不可</string>
     <string name="tap_uninstalled_hint">削除済みの記録です</string>
     <string name="tap_to_uninstall_hint">削除予定です。文字をタップで編集</string>
+    <string name="theme_color">テーマカラー</string>
+    <string name="theme_color_description">好きな色を1つ選ぶだけ。明暗の配色は自動で生成されます。</string>
+    <string name="theme_color_custom">色相をカスタム</string>
 </resources>

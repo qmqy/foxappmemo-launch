@@ -362,11 +362,13 @@ private fun FilterPanel(
 
         Text(stringResource(R.string.filter_rating), style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            AppRating.entries.forEach { r ->
+            // Ratings are stored as half-star units (1 = 0.5★ ... 10 = 5★),
+            // which also covers the legacy 3-tier values 1/2/3.
+            (1..10).forEach { stars ->
                 FilterChip(
-                    selected = r.value in uiState.filter.selectedRatings,
-                    onClick = { onToggleRating(r.value) },
-                    label = { Text(stringResource(r.labelResId)) },
+                    selected = stars in uiState.filter.selectedRatings,
+                    onClick = { onToggleRating(stars) },
+                    label = { Text("${AppRating.starsText(stars)}★") },
                 )
             }
         }

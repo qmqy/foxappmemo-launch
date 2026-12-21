@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FoxAppMemo</string>
+    <string name="app_name">软件记录</string>
     <string name="add_app">Add App</string>
     <string name="edit_app">Edit App</string>
     <string name="search_apps">Search apps…</string>
@@ -10,7 +10,6 @@
     <string name="status_trying">trying</string>
     <string name="status_ongoing">ongoing</string>
     <string name="status_main">main</string>
-    <string name="status_avoid">avoid</string>
     <string name="status_blacklist">blacklist</string>
     <string name="status_reconsider">reconsider</string>
     <string name="status_wishlist">Wishlist</string>
@@ -54,7 +53,7 @@
     <string name="filter_status">Status</string>
     <string name="filter_tags">Tags</string>
     <string name="filter_rating">Rating</string>
-    <string name="onboarding_title_1">Welcome to FoxAppMemo!</string>
+    <string name="onboarding_title_1">Welcome to 软件记录!</string>
     <string name="onboarding_desc_1">An app for recording your impressions and ratings of installed apps.\nRecord your favorites and apps of interest.</string>
     <string name="onboarding_title_2">Add an App</string>
     <string name="onboarding_desc_2">Register apps manually with the + button at the bottom right.\nTap the 📱 button at the top to browse installed apps and add them with a single tap.</string>
@@ -63,7 +62,7 @@
     <string name="onboarding_title_4">Filter &amp; Search</string>
     <string name="onboarding_desc_4">Quickly search app names in the search bar.\nCombine Status, Rating, and Tags with the filter button to narrow down results.</string>
     <string name="about">About</string>
-    <string name="about_description">FoxAppMemo — an app for recording impressions and ratings of your installed apps.</string>
+    <string name="about_description">软件记录 — an app for recording impressions and ratings of your installed apps.</string>
     <string name="sponsor">Support the Developer</string>
     <string name="open_browser_failed">Could not open browser</string>
     <string name="onboarding_skip">Skip</string>
@@ -93,4 +92,7 @@
     <string name="cannot_launch_not_installed">Cannot open: app not installed or not launchable</string>
     <string name="tap_uninstalled_hint">This app is uninstalled — record only</string>
     <string name="tap_to_uninstall_hint">Marked to uninstall — tap text to edit</string>
+    <string name="theme_color">Theme colour</string>
+    <string name="theme_color_description">Pick one theme colour; the light and dark shades are generated automatically.</string>
+    <string name="theme_color_custom">Custom hue</string>
 </resources>

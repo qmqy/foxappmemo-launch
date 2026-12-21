@@ -2,7 +2,6 @@ package com.rtneg.foxappmemo.ui.screen.onboarding
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -38,7 +37,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.rtneg.foxappmemo.R
-import com.rtneg.foxappmemo.ui.theme.FoxOrangeStrong
 import kotlinx.coroutines.launch
 
 private data class OnboardingPage(
@@ -106,11 +104,7 @@ fun OnboardingScreen(onComplete: () -> Unit, isReplay: Boolean = false) {
                         .clip(CircleShape)
                         .background(
                             if (index == pagerState.currentPage) {
-                                if (isSystemInDarkTheme()) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    FoxOrangeStrong
-                                }
+                                MaterialTheme.colorScheme.primary
                             } else {
                                 MaterialTheme.colorScheme.outlineVariant
                             },

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FoxAppMemo</string>
+    <string name="app_name">软件记录</string>
     <string name="add_app">新增應用程式</string>
     <string name="edit_app">編輯應用程式</string>
     <string name="search_apps">搜尋應用程式…</string>
@@ -10,7 +10,6 @@
     <string name="status_trying">試用中</string>
     <string name="status_ongoing">使用中</string>
     <string name="status_main">主力</string>
-    <string name="status_avoid">避開</string>
     <string name="status_blacklist">不適用</string>
     <string name="status_reconsider">再考慮</string>
     <string name="status_wishlist">想裝</string>
@@ -54,7 +53,7 @@
     <string name="filter_status">狀態</string>
     <string name="filter_tags">標籤</string>
     <string name="filter_rating">評價</string>
-    <string name="onboarding_title_1">歡迎使用 FoxAppMemo！</string>
+    <string name="onboarding_title_1">歡迎使用 软件记录！</string>
     <string name="onboarding_desc_1">一款記錄已安裝應用程式的感想與評價的應用程式。\n記錄你喜歡的應用程式和感興趣的應用程式。</string>
     <string name="onboarding_title_2">新增應用程式</string>
     <string name="onboarding_desc_2">用右下角的 + 按鈕手動新增應用程式。\n點頂部的 📱 按鈕可以瀏覽已安裝的應用程式，點一下就能新增。</string>
@@ -63,7 +62,7 @@
     <string name="onboarding_title_4">篩選與搜尋</string>
     <string name="onboarding_desc_4">在搜尋欄快速搜尋應用程式名稱。\n用篩選按鈕組合狀態、評價和標籤，縮小範圍。</string>
     <string name="about">關於</string>
-    <string name="about_description">FoxAppMemo — 記錄已安裝應用程式的感想與評價的應用程式。</string>
+    <string name="about_description">软件记录 — 記錄已安裝應用程式的感想與評價的應用程式。</string>
     <string name="sponsor">支持開發</string>
     <string name="open_browser_failed">無法開啟瀏覽器</string>
     <string name="onboarding_skip">跳過</string>
@@ -93,4 +92,7 @@
     <string name="cannot_launch_not_installed">無法開啟：應用程式未安裝或無法啟動</string>
     <string name="tap_uninstalled_hint">此軟體已卸載，僅保留記錄</string>
     <string name="tap_to_uninstall_hint">已標記準備卸載，點文字可編輯</string>
+    <string name="theme_color">主題色</string>
+    <string name="theme_color_description">只需選一個主題色，深淺配色會自動生成。</string>
+    <string name="theme_color_custom">自訂色相</string>
 </resources>

@@ -12,7 +12,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.rtneg.foxappmemo.data.entity.AppStatus
-import com.rtneg.foxappmemo.ui.theme.StatusColorAvoid
 import com.rtneg.foxappmemo.ui.theme.StatusColorBlacklist
 import com.rtneg.foxappmemo.ui.theme.StatusColorMain
 import com.rtneg.foxappmemo.ui.theme.StatusColorOngoing
@@ -48,7 +47,6 @@ private fun statusColor(status: AppStatus): Color = when (status) {
     AppStatus.MAIN -> StatusColorMain
     AppStatus.TO_UNINSTALL -> StatusColorToUninstall
     AppStatus.UNINSTALLED -> StatusColorUninstalled
-    AppStatus.AVOID -> StatusColorAvoid
-    AppStatus.BLACKLIST -> StatusColorBlacklist
     AppStatus.RECONSIDER -> StatusColorReconsider
+    AppStatus.BLACKLIST -> StatusColorBlacklist
 }

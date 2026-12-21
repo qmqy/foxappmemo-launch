@@ -17,6 +17,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.rtneg.foxappmemo.ui.navigation.FoxAppMemoNavGraph
 import com.rtneg.foxappmemo.ui.theme.FoxAppMemoTheme
+import com.rtneg.foxappmemo.ui.theme.ThemeState
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
 
@@ -58,6 +59,7 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            ThemeState.init(this)
             FoxAppMemoTheme {
                 FoxAppMemoNavGraph(
                     sharedText = sharedText,

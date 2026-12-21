@@ -74,11 +74,11 @@ object PackageEventLogic {
         when {
             // Fresh record created at uninstall time.
             currentStatus == null ->
-                if (rating == AppRating.NOT_FOR_ME) AppStatus.AVOID else AppStatus.RECONSIDER
+                if (rating == AppRating.NOT_FOR_ME) AppStatus.BLACKLIST else AppStatus.RECONSIDER
             // Untouched auto-registered record rated "not for me":
-            // move it to the avoid list, which is the point of recording it.
+            // move it to the blacklist, which is the point of recording it.
             currentStatus == AppStatus.TRYING && rating == AppRating.NOT_FOR_ME ->
-                AppStatus.AVOID
+                AppStatus.BLACKLIST
             else -> null
         }
 }

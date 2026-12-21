@@ -31,13 +31,16 @@ enum class AppStatus(val label: String, @StringRes val labelResId: Int) {
     MAIN("main", R.string.status_main),
     TO_UNINSTALL("to_uninstall", R.string.status_to_uninstall),
     UNINSTALLED("uninstalled", R.string.status_uninstalled),
-    AVOID("avoid", R.string.status_avoid),
-    BLACKLIST("blacklist", R.string.status_blacklist),
-    RECONSIDER("reconsider", R.string.status_reconsider);
+    RECONSIDER("reconsider", R.string.status_reconsider),
+    BLACKLIST("blacklist", R.string.status_blacklist);
 
     companion object {
         fun fromLabel(label: String): AppStatus =
-            entries.firstOrNull { it.label == label } ?: TRYING
+            when (label) {
+                // "avoid" was removed; fold legacy records into BLACKLIST.
+                "avoid" -> BLACKLIST
+                else -> entries.firstOrNull { it.label == label } ?: TRYING
+            }
 
         /** Statuses whose app is not (or should not be) launched from a card tap. */
         fun isInactive(statusLabel: String): Boolean =

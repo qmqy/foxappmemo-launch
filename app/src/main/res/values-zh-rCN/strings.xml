@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">FoxAppMemo</string>
+    <string name="app_name">软件记录</string>
     <string name="add_app">添加应用</string>
     <string name="edit_app">编辑应用</string>
     <string name="search_apps">搜索应用…</string>
@@ -10,7 +10,6 @@
     <string name="status_trying">试用中</string>
     <string name="status_ongoing">使用中</string>
     <string name="status_main">主力</string>
-    <string name="status_avoid">避开</string>
     <string name="status_blacklist">不适用</string>
     <string name="status_reconsider">再考虑</string>
     <string name="status_wishlist">想装</string>
@@ -54,7 +53,7 @@
     <string name="filter_status">状态</string>
     <string name="filter_tags">标签</string>
     <string name="filter_rating">评价</string>
-    <string name="onboarding_title_1">欢迎使用 FoxAppMemo！</string>
+    <string name="onboarding_title_1">欢迎使用软件记录！</string>
     <string name="onboarding_desc_1">一款记录已安装应用的感想与评价的应用。\n记录你喜欢的应用和感兴趣的应用。</string>
     <string name="onboarding_title_2">添加应用</string>
     <string name="onboarding_desc_2">用右下角的 + 按钮手动添加应用。\n点顶部的 📱 按钮可以浏览已安装的应用，点一下就能添加。</string>
@@ -63,7 +62,7 @@
     <string name="onboarding_title_4">筛选与搜索</string>
     <string name="onboarding_desc_4">在搜索栏快速搜索应用名称。\n用筛选按钮组合状态、评价和标签，缩小范围。</string>
     <string name="about">关于</string>
-    <string name="about_description">FoxAppMemo — 记录已安装应用的感想与评价的应用。</string>
+    <string name="about_description">软件记录 — 记录已安装应用的感想与评价的应用。</string>
     <string name="sponsor">支持开发</string>
     <string name="open_browser_failed">无法打开浏览器</string>
     <string name="onboarding_skip">跳过</string>
@@ -93,4 +92,7 @@
     <string name="cannot_launch_not_installed">无法打开：应用未安装或无法启动</string>
     <string name="tap_uninstalled_hint">该软件已卸载，仅保留记录</string>
     <string name="tap_to_uninstall_hint">已标记准备卸载，点文字可编辑</string>
+    <string name="theme_color">主题色</string>
+    <string name="theme_color_description">只需选一个主题色，深浅配色会自动生成。</string>
+    <string name="theme_color_custom">自定义色相</string>
 </resources>
